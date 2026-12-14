@@ -1,0 +1,464 @@
+@import "tailwindcss";
+
+:root {
+  /* Named Color Tokens */
+  --bg-canvas: #FAF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-tint-earth: #F2EFE9;
+  --ink-primary: #16241B;
+  --ink-secondary: #4A5A50;
+  --ink-inverse: #FAF9F5;
+  --brand-forest: #1B5E3A;
+  --brand-leaf: #2E7D32;
+  --brand-harvest: #D98218;
+  --border-subtle: #E2DDD2;
+  --status-error: #B42318;
+
+  /* Supporting derived tokens */
+  --brand-forest-dark: #144A2D;
+  --brand-harvest-ink: #8C4F08;
+  --surface-elevated: rgba(255, 255, 255, 0.92);
+  --header-height: 4.75rem;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@theme inline {
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-tint-earth: var(--bg-tint-earth);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-forest-dark: var(--brand-forest-dark);
+  --color-brand-leaf: var(--brand-leaf);
+  --color-brand-harvest: var(--brand-harvest);
+  --color-brand-harvest-ink: var(--brand-harvest-ink);
+  --color-border-subtle: var(--border-subtle);
+  --color-status-error: var(--status-error);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-forest);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+}
+
+/* Tabular figures for registration numbers, dates, and impact metrics */
+.bcf-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft warm surface blend for the Hero section grounded in Busoga earth tones */
+.bcf-hero-surface {
+  background:
+    radial-gradient(
+      65% 55% at 88% 12%,
+      rgba(217, 130, 24, 0.07) 0%,
+      rgba(217, 130, 24, 0) 70%
+    ),
+    radial-gradient(
+      55% 60% at 8% 88%,
+      rgba(27, 94, 58, 0.05) 0%,
+      rgba(27, 94, 58, 0) 72%
+    ),
+    linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-tint-earth) 100%);
+}
+
+/* Skip to main content link */
+.bcf-skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--brand-forest);
+  color: var(--ink-inverse);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(22, 36, 27, 0.18);
+  transition: inset-block-start 150ms ease;
+}
+
+.bcf-skip-link:focus {
+  inset-block-start: 0.75rem;
+}
+
+/* ==========================================================================
+   State-Aware Sticky Header (CSS Scroll-State Query + IntersectionObserver Fallback)
+   ========================================================================== */
+.bcf-header-shell {
+  overflow-anchor: none;
+}
+
+.bcf-sticky-container {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+.bcf-header-bar {
+  background-color: var(--bg-canvas);
+  border-block-end: 1px solid var(--border-subtle);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    backdrop-filter 180ms ease;
+}
+
+@container site-header scroll-state(stuck: top) {
+  .bcf-header-bar {
+    background-color: var(--surface-elevated);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-block-end-color: var(--border-subtle);
+    box-shadow: 0 6px 20px -12px rgba(22, 36, 27, 0.16);
+  }
+}
+
+/* Fallback for browsers without CSS scroll-state container queries */
+.bcf-sticky-container.is-stuck .bcf-header-bar {
+  background-color: var(--surface-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-block-end-color: var(--border-subtle);
+  box-shadow: 0 6px 20px -12px rgba(22, 36, 27, 0.16);
+}
+
+/* Desktop navigation link underline animation (calm 180ms ease) */
+.bcf-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.625rem;
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.bcf-nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.625rem;
+  inset-block-end: 0.55rem;
+  block-size: 2px;
+  border-radius: 999px;
+  background-color: var(--brand-harvest);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.bcf-nav-link:hover,
+.bcf-nav-link:focus-visible {
+  color: var(--brand-forest);
+}
+
+.bcf-nav-link:hover::after,
+.bcf-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.bcf-nav-link[aria-current="location"],
+.bcf-nav-link[aria-current="page"] {
+  color: var(--brand-forest);
+  font-weight: 600;
+}
+
+.bcf-nav-link[aria-current="location"]::after,
+.bcf-nav-link[aria-current="page"]::after {
+  background-color: var(--brand-forest);
+  transform: scaleX(1);
+}
+
+@media (forced-colors: active) {
+  .bcf-nav-link[aria-current="location"],
+  .bcf-nav-link[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ==========================================================================
+   Accessible Native <dialog> Mobile Navigation Drawer
+   - Modal top-layer focus trap & Escape handling via showModal()
+   - Scroll-snap swipe-to-dismiss from right edge
+   - Scroll-driven backdrop fade (with JS fallback)
+   - Pure CSS scroll containment (overscroll-behavior: contain)
+   ========================================================================== */
+.bcf-drawer {
+  --drawer-width: min(21.5rem, 86dvw, 100dvw - 2.5rem);
+  --drawer-backdrop: 0;
+
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.bcf-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+.bcf-drawer::backdrop {
+  background-color: #16241B;
+  opacity: calc(var(--drawer-backdrop) * 0.44);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.bcf-drawer-scroller {
+  position: relative;
+  display: grid;
+  /* Spacer on the left (scrollLeft = 0 = closed), sheet on the right (open). */
+  grid-template-columns: 100% var(--drawer-width);
+  inline-size: 100dvw;
+  block-size: 100svh;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.bcf-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bcf-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.bcf-drawer-scroller::before {
+  content: "";
+  scroll-snap-align: start;
+  scroll-initial-target: nearest;
+}
+
+.bcf-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  block-size: 100svh;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-inline-start: 1px solid var(--border-subtle);
+  box-shadow: -12px 0 32px rgba(22, 36, 27, 0.14);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-align: end;
+}
+
+@property --drawer-backdrop {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .bcf-drawer {
+    timeline-scope: --bcf-drawer-fade;
+    animation: bcf-fade-drawer-backdrop linear both;
+    animation-timeline: --bcf-drawer-fade;
+  }
+
+  .bcf-drawer-scroller {
+    scroll-timeline: --bcf-drawer-fade x;
+  }
+
+  @keyframes bcf-fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 0;
+    }
+    100% {
+      --drawer-backdrop: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcf-header-bar,
+  .bcf-nav-link,
+  .bcf-nav-link::after,
+  .bcf-skip-link,
+  .bcf-tab-panel-card {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Accessible Single-Row Scrollable Tablist (Program Explorer)
+   - Horizontal scroll with proximity snap & scroll-driven edge fades
+   - [aria-selected="true"] uses a border-block-end pseudo-element (WCAG 1.4.1 & forced-colors safe)
+   ========================================================================== */
+@property --tab-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tab-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.bcf-tablist-scroller {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2rem;
+}
+
+.bcf-tablist-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .bcf-tablist-scroller {
+    --tab-fade-size: 2.25rem;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--tab-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--tab-fade-end) 100% no-repeat no-clip;
+    animation: bcf-tab-fade-start linear both, bcf-tab-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--tab-fade-size), calc(100% - var(--tab-fade-size)) 100%;
+  }
+
+  @keyframes bcf-tab-fade-start {
+    to {
+      --tab-fade-start: var(--tab-fade-size);
+    }
+  }
+
+  @keyframes bcf-tab-fade-end {
+    from {
+      --tab-fade-end: var(--tab-fade-size);
+    }
+  }
+}
+
+.bcf-tab-button {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 48px;
+  padding-inline: 1rem;
+  padding-block: 0.75rem;
+  border: 0;
+  border-radius: 0.625rem 0.625rem 0 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.bcf-tab-button:hover {
+  color: var(--brand-forest);
+  background-color: rgba(242, 239, 233, 0.7);
+}
+
+.bcf-tab-button[aria-selected="true"] {
+  color: var(--brand-forest);
+  background-color: var(--bg-surface);
+}
+
+.bcf-tab-button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: 0;
+  border-block-end: 3px solid var(--brand-forest);
+  border-radius: 999px;
+}
+
+.bcf-tab-panel-card {
+  animation: bcf-panel-reveal 200ms ease;
+}
+
+@keyframes bcf-panel-reveal {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
