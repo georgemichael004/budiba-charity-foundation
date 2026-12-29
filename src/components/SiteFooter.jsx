@@ -73,6 +73,15 @@ export function SiteFooter({ onSelectSection }) {
               ))}
               <li>
                 <a
+                  href="#gallery"
+                  onClick={() => onSelectSection?.("gallery")}
+                  className="inline-flex min-h-[44px] items-center text-sm text-ink-secondary no-underline transition-colors duration-150 hover:text-brand-forest"
+                >
+                  Field Gallery
+                </a>
+              </li>
+              <li>
+                <a
                   href={PRIMARY_CTA.href}
                   onClick={() => onSelectSection?.(PRIMARY_CTA.id)}
                   className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand-forest no-underline transition-colors duration-150 hover:text-brand-forest-dark"

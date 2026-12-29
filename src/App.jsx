@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AboutSection } from "./components/AboutSection";
+import { GallerySection } from "./components/GallerySection";
 import { HeroSection } from "./components/HeroSection";
 import { ImpactAndContactSection } from "./components/ImpactAndContactSection";
 import { ProgramsSection } from "./components/ProgramsSection";
@@ -10,6 +11,7 @@ const SECTION_IDS = [
   "about",
   "five-fingers",
   "what-we-do",
+  "gallery",
   "where-we-operate",
   "get-involved",
   "donate",
@@ -63,6 +65,9 @@ export default function App() {
         onSelectSection={setActiveSection}
         onSelectDonationOption={setSelectedDonation}
       />
+
+      {/* From the Field: Categorized Documentary Photo Gallery */}
+      <GallerySection />
 
       {/* Where We Operate, Our Impact So Far, Join the Movement & Get in Touch */}
       <ImpactAndContactSection

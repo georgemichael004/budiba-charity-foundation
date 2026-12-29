@@ -462,3 +462,29 @@
     transform: translateY(0);
   }
 }
+
+/* ==========================================================================
+   Accessible Native <dialog> Field Gallery Lightbox
+   - Pure CSS scroll containment (overscroll-behavior: contain)
+   ========================================================================== */
+.bcf-lightbox {
+  max-width: min(100dvw - 1.5rem, 68rem);
+  width: 100%;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.bcf-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+.bcf-lightbox::backdrop {
+  background-color: rgba(15, 26, 19, 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
