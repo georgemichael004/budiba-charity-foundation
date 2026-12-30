@@ -13,7 +13,7 @@ export function BrandMark({ logoSrc = SITE_IMAGES.logo, compact = false }) {
   return (
     <span className="inline-flex items-center gap-3 min-w-0">
       {showImage ? (
-        <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-surface p-0.5 shadow-[0_1px_3px_rgba(22,36,27,0.08)]">
+        <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-surface shadow-[0_1px_3px_rgba(22,36,27,0.08)]">
           <img
             src={logoSrc}
             alt=""
@@ -21,7 +21,7 @@ export function BrandMark({ logoSrc = SITE_IMAGES.logo, compact = false }) {
             width={48}
             height={48}
             onError={() => setImageError(true)}
-            className="h-full w-full object-contain"
+            className="h-full w-full object-cover object-center scale-[1.08]"
           />
         </span>
       ) : (

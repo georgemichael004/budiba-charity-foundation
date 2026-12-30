@@ -1,8 +1,8 @@
 const BASE = import.meta.env.BASE_URL;
 
 export const SITE_IMAGES = {
-  logo: `${BASE}images/logo.png`,
-  hero: `${BASE}images/hero-section.png`,
+  logo: `${BASE}images/official_logo.png`,
+  hero: `${BASE}images/gallery/inclusive-education/education-38.jpg`,
   about: `${BASE}images/about-story.png`,
   fiveFingers: `${BASE}images/five-fingers.png`,
   officialFiveFingers: `${BASE}images/official_five_fingers.jpeg`,

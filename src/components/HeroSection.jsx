@@ -108,7 +108,7 @@ function HeroVisualComposite({ photoSrc = "", photoAlt = "" }) {
         src={photoSrc}
         alt={
           photoAlt ||
-          "Community members in Iganga District tending native tree seedlings alongside a solar-powered water borehole and smiling schoolgirls walking with books"
+          "Joyful school children in Iganga District smiling and waving enthusiastically during a Budiba Charity Foundation community outreach visit"
         }
         fetchPriority="high"
         decoding="async"
@@ -547,7 +547,7 @@ export function HeroSection({
               {/* Overlapping Visual Callout Card: The Five Fingers of Transformation */}
               <aside
                 aria-label="The Five Fingers of Transformation overview"
-                className="relative z-10 -mt-8 sm:-mt-10 mx-3 sm:mx-5 lg:-ml-6 lg:mr-3 rounded-xl border border-border-subtle bg-bg-surface/96 p-4 sm:p-5 shadow-[0_14px_30px_-18px_rgba(22,36,27,0.25)] backdrop-blur-sm"
+                className="relative z-10 -mt-4 sm:-mt-5 mx-3 sm:mx-5 lg:-ml-6 lg:mr-3 rounded-xl border border-border-subtle bg-bg-surface/96 p-4 sm:p-5 shadow-[0_14px_30px_-18px_rgba(22,36,27,0.25)] backdrop-blur-sm"
               >
                 <div className="flex items-start gap-3.5">
                   <FiveFingersBadge src={fiveFingersBadgeSrc} />
