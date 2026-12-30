@@ -161,15 +161,15 @@ function FiveFingersVisualStage({
   return (
     <div className="overflow-hidden rounded-2xl border border-border-subtle bg-bg-tint-earth">
       {showImage ? (
-        <div className="bg-[#F6F2EC] p-4 sm:p-5">
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F6F2EC]">
+        <div className="bg-bg-surface p-3 sm:p-4">
+          <div className="w-full overflow-hidden rounded-xl bg-bg-surface">
             <img
               src={fiveFingersChartSrc}
-              alt="The Five Fingers of Transformation diagram showing Budiba Charity Foundation's five interconnected programs—Inclusive Education, Sustainable Agriculture, Livelihoods and Enterprise, WASH, and Environmental Stewardship—radiating from one unified hand"
+              alt="Official Budiba Charity Foundation Our Programs: The Five Fingers of Transformation diagram showing Inclusive Education, Sustainable Agriculture, Livelihoods and Enterprise Development, WASH (Water, Sanitation & Hygiene), and Environmental Stewardship"
               loading="lazy"
               decoding="async"
               onError={() => setImageError(true)}
-              className="h-full w-full object-contain"
+              className="block h-auto w-full object-contain"
             />
           </div>
 
@@ -619,7 +619,7 @@ function ProgramDetailCard({
  *   and verbatim activities, outcomes, life-changing impact, and selectable donation options.
  */
 export function ProgramsSection({
-  fiveFingersChartSrc = SITE_IMAGES.fiveFingers,
+  fiveFingersChartSrc = SITE_IMAGES.officialFiveFingers,
   programPhotos = {},
   onSelectSection,
   onSelectDonationOption,

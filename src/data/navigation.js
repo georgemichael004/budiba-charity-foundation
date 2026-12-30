@@ -5,6 +5,7 @@ export const SITE_IMAGES = {
   hero: `${BASE}images/hero-section.png`,
   about: `${BASE}images/about-story.png`,
   fiveFingers: `${BASE}images/five-fingers.png`,
+  officialFiveFingers: `${BASE}images/official_five_fingers.jpeg`,
 };
 
 export const ORGANIZATION = {
