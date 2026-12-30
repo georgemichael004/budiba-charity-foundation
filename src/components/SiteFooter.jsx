@@ -1,4 +1,9 @@
-import { ORGANIZATION, PRIMARY_CTA, PRIMARY_NAV_ITEMS } from "../data/navigation";
+import {
+  ORGANIZATION,
+  PRIMARY_CTA,
+  PRIMARY_NAV_ITEMS,
+  SITE_IMAGES,
+} from "../data/navigation";
 import { BrandMark } from "./BrandMark";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -96,9 +101,23 @@ export function SiteFooter({ onSelectSection }) {
             </ul>
           </div>
 
-          {/* Field Notes Signup */}
-          <div className="lg:col-span-4">
+          {/* Field Notes Signup + Prominent Official Logo Seal */}
+          <div className="lg:col-span-4 flex flex-col items-start">
             <NewsletterForm />
+
+            <div className="mt-6 flex w-full max-w-md justify-center">
+              <div className="inline-flex h-44 w-44 sm:h-52 sm:w-52 items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-surface shadow-[0_8px_24px_-14px_rgba(22,36,27,0.18)]">
+                <img
+                  src={SITE_IMAGES.logo}
+                  alt={`${ORGANIZATION.name} official seal — Hope For Those In Need`}
+                  loading="lazy"
+                  decoding="async"
+                  width={208}
+                  height={208}
+                  className="h-full w-full object-cover object-center scale-[1.08]"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
